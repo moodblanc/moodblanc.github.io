@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>공주 농사·생활 꿀팁 O·X 퀴즈</title>
+<meta name="description" content="공주 밤 보관법·폐비닐 처리·보이스피싱 예방 3문제를 O·X로 풀어 보세요!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="공주 농사·생활 꿀팁 O·X 퀴즈">
+<meta property="og:description" content="공주 밤 보관법·폐비닐 처리·보이스피싱 예방 3문제 O·X로 풀어 보세요!">
+<meta property="og:url" content="https://moodblanc.github.io/gongju-nonghyup/quiz/">
+<meta property="og:image" content="https://moodblanc.github.io/gongju-nonghyup/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="공주농협 기호 1번 정상혁">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="공주 농사·생활 꿀팁 O·X 퀴즈">
+<meta name="twitter:description" content="공주 밤 보관법·폐비닐 처리·보이스피싱 예방 3문제 O·X로 풀어 보세요!">
+<meta name="twitter:image" content="https://moodblanc.github.io/gongju-nonghyup/og-image.png">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #111827;
+    --muted: #4b5563;
+    --green: #008744;
+    --blue: #0054a6;
+    --gold: #f59e0b;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --no: #dc2626;
+    --no-bg: #fee2e2;
+    --border: #d1d5db;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans KR", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 14px calc(24px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--green);
+    background: var(--ok-bg);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .step-dots { display: flex; gap: 6px; }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #e5e7eb;
+  }
+  .dot.active { background: var(--green); width: 22px; }
+  .dot.done { background: #86efac; }
+
+  .card {
+    flex: 1;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-top: 6px solid var(--green);
+    border-radius: 18px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  .q-num {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.45;
+    margin: 0 0 18px;
+    color: #0f172a;
+    word-break: keep-all;
+  }
+  .ox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .ox-btn {
+    padding: 22px 10px;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    background: #f9fafb;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .ox-btn .sym {
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .ox-btn.o .sym { color: var(--blue); }
+  .ox-btn.x .sym { color: var(--no); }
+  .ox-btn .lbl { font-size: 16px; font-weight: 800; color: var(--text); }
+  .ox-btn:disabled { opacity: 0.55; cursor: default; }
+  .ox-btn.picked-right { background: var(--ok-bg); border-color: var(--ok); opacity: 1; }
+  .ox-btn.picked-wrong { background: var(--no-bg); border-color: var(--no); opacity: 1; }
+
+  .explain-box {
+    display: none;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+  }
+  .explain-box.show { display: block; }
+  .explain-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .explain-title.ok { color: var(--ok); }
+  .explain-title.no { color: var(--no); }
+  .explain-desc {
+    font-size: 16.5px;
+    line-height: 1.55;
+    margin: 0 0 8px;
+    color: #1f2937;
+    word-break: keep-all;
+  }
+  .pledge-tip {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--ok-bg);
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+
+  .next-btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    border: none;
+    background: var(--green);
+    color: #fff;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    display: none;
+  }
+  .next-btn.show { display: block; }
+
+  .result-box {
+    display: none;
+    text-align: center;
+  }
+  .result-box.show { display: block; }
+  .score-big {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--green);
+    margin: 8px 0;
+  }
+  .cta-link {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #008744, #0054a6);
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 800;
+    margin-top: 14px;
+  }
+  .retry-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <span class="badge">🌾 공주 농사·생활 꿀팁 퀴즈</span>
+    <div class="step-dots" id="dots"></div>
+  </div>
+
+  <div class="card">
+    <div id="quizArea">
+      <div class="q-num" id="qNum">문제 1 / 3</div>
+      <h1 class="q-text" id="qText"></h1>
+
+      <div class="ox-grid">
+        <button type="button" class="ox-btn o" id="btnO">
+          <span class="sym">O</span>
+          <span class="lbl">맞다</span>
+        </button>
+        <button type="button" class="ox-btn x" id="btnX">
+          <span class="sym">X</span>
+          <span class="lbl">아니다</span>
+        </button>
+      </div>
+
+      <div class="explain-box" id="explainBox">
+        <div class="explain-title" id="explainTitle"></div>
+        <p class="explain-desc" id="explainDesc"></p>
+        <div class="pledge-tip" id="pledgeTip"></div>
+      </div>
+
+      <button type="button" class="next-btn" id="nextBtn">다음 문제 보기 ▶</button>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <span class="badge" style="background:#fef3c7;color:#b45309;">퀴즈 완료!</span>
+      <div class="score-big" id="scoreText">3 / 3</div>
+      <h2 style="font-size:21px;margin:0 0 10px;" id="resultHeadline">역시 농사·생활 고수시네요! 👏</h2>
+      <p style="font-size:16.5px;color:var(--muted);line-height:1.55;margin:0 0 14px;">
+        어르신 농사 수고 덜어드리고, 금융 사기까지 챙기는 공주농협을 만들겠습니다.<br>
+        <strong style="color:var(--green);">기호 1번 정상혁</strong>의 약속도 한 번 구경해 보셔요.
+      </p>
+      <a class="cta-link" href="https://moodblanc.github.io/gongju-nonghyup/">📖 기호 1 정상혁 공약집 보기</a>
+      <button type="button" class="retry-btn" id="retryBtn">처음부터 다시 풀기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const QUESTIONS = [
+    {
+      q: "수확한 공주 밤은 물에 씻지 않고 껍질째 신문지나 비닐에 담아 냉장 보관하는 게 더 오래간다?",
+      ans: "O",
+      desc: "맞습니다! 씻으면 물기 때문에 곰팡이가 생기기 쉽습니다. 마른 상태로 김치냉장고 등에 두셔야 신선함이 오래갑니다.",
+      tip: "💡 정상혁 약속: 공주 밤 소포장·저온저장 지원으로 제값 받게 돕겠습니다."
+    },
+    {
+      q: "다 쓴 농약 빈 병이나 폐비닐은 일반 종량제 봉투에 묶어서 버려도 괜찮다?",
+      ans: "X",
+      desc: "아닙니다! 농약 병과 폐비닐은 반드시 잔여물을 비우고 따로 모아 공동수거함에 내놓으셔야 과태료와 환경오염을 막을 수 있습니다.",
+      tip: "💡 정상혁 약속: 폐비닐·폐농약병 농협 공동수거로 어르신 수고를 덜어드립니다."
+    },
+    {
+      q: "'농협 직원인데 저금리 대출로 바꿔준다'며 문자로 인터넷 링크를 보내면 눌러도 된다?",
+      ans: "X",
+      desc: "절대 누르시면 안 됩니다! 농협은 문자 링크로 앱 설치나 신분증·비밀번호를 요구하지 않습니다. 바로 끊고 농협 창구에 확인하세요.",
+      tip: "💡 정상혁 약속: 보이스피싱 예방교육과 고령 조합원 금융보호를 강화하겠습니다."
+    }
+  ];
+
+  let idx = 0;
+  let score = 0;
+  let answered = false;
+
+  const dotsEl = document.getElementById("dots");
+  const qNumEl = document.getElementById("qNum");
+  const qTextEl = document.getElementById("qText");
+  const btnO = document.getElementById("btnO");
+  const btnX = document.getElementById("btnX");
+  const explainBox = document.getElementById("explainBox");
+  const explainTitle = document.getElementById("explainTitle");
+  const explainDesc = document.getElementById("explainDesc");
+  const pledgeTip = document.getElementById("pledgeTip");
+  const nextBtn = document.getElementById("nextBtn");
+  const quizArea = document.getElementById("quizArea");
+  const resultBox = document.getElementById("resultBox");
+
+  function renderDots() {
+    dotsEl.innerHTML = "";
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const d = document.createElement("div");
+      d.className = "dot" + (i === idx ? " active" : i < idx ? " done" : "");
+      dotsEl.appendChild(d);
+    }
+  }
+
+  function loadQ() {
+    answered = false;
+    const item = QUESTIONS[idx];
+    qNumEl.textContent = `문제 ${idx + 1} / ${QUESTIONS.length}`;
+    qTextEl.textContent = item.q;
+    btnO.disabled = false;
+    btnX.disabled = false;
+    btnO.className = "ox-btn o";
+    btnX.className = "ox-btn x";
+    explainBox.classList.remove("show");
+    nextBtn.classList.remove("show");
+    nextBtn.textContent = idx === QUESTIONS.length - 1 ? "결과 보기 ▶" : "다음 문제 보기 ▶";
+    renderDots();
+  }
+
+  function pick(choice) {
+    if (answered) return;
+    answered = true;
+    const item = QUESTIONS[idx];
+    const isRight = choice === item.ans;
+    if (isRight) score++;
+
+    btnO.disabled = true;
+    btnX.disabled = true;
+    const pickedBtn = choice === "O" ? btnO : btnX;
+    pickedBtn.classList.add(isRight ? "picked-right" : "picked-wrong");
+
+    explainTitle.className = "explain-title " + (isRight ? "ok" : "no");
+    explainTitle.textContent = isRight ? `⭕ 정답입니다! (${item.ans})` : `❌ 아쉽지만 정답은 '${item.ans}'예요!`;
+    explainDesc.textContent = item.desc;
+    pledgeTip.textContent = item.tip;
+    explainBox.classList.add("show");
+    nextBtn.classList.add("show");
+  }
+
+  btnO.addEventListener("click", () => pick("O"));
+  btnX.addEventListener("click", () => pick("X"));
+  nextBtn.addEventListener("click", () => {
+    if (idx < QUESTIONS.length - 1) {
+      idx++;
+      loadQ();
+    } else {
+      quizArea.style.display = "none";
+      resultBox.classList.add("show");
+      document.getElementById("scoreText").textContent = `${score} / ${QUESTIONS.length} 정답`;
+      document.getElementById("resultHeadline").textContent =
+        score === 3 ? "역시 농사·생활 고수시네요! 👏" : "수고하셨어요! 꿀팁 하나 챙겨가셔요 😊";
+    }
+  });
+
+  document.getElementById("retryBtn").addEventListener("click", () => {
+    idx = 0;
+    score = 0;
+    quizArea.style.display = "block";
+    resultBox.classList.remove("show");
+    loadQ();
+  });
+
+  loadQ();
+})();
+</script>
+</body>
+</html>
