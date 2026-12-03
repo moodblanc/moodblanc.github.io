@@ -18,9 +18,14 @@
 <meta property="og:url" content="https://moodblanc.github.io/qtl-safety/">
 <meta property="og:site_name" content="(주)큐티엘 안전진단">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://moodblanc.github.io/qtl-safety/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="건물 안전진단 주기 자가진단기 · (주)큐티엘">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="건물 안전진단 주기 자가진단기 | (주)큐티엘">
 <meta name="twitter:description" content="사용승인일과 시설물 종류만 입력하면 정밀안전점검·정밀안전진단 예상 시기가 바로 계산됩니다.">
+<meta name="twitter:image" content="https://moodblanc.github.io/qtl-safety/og-image.png">
 
 <script type="application/ld+json">
 {
@@ -33,15 +38,51 @@
       "name": "건물 안전진단 주기 자가진단기 | (주)큐티엘",
       "description": "건물 사용승인일과 시설물 종류, 안전등급으로 정기안전점검·정밀안전점검·정밀안전진단 대상 여부와 예상 시기를 계산하는 무료 도구",
       "inLanguage": "ko-KR",
-      "isPartOf": { "@id": "https://moodblanc.github.io/qtl-safety/#org" }
+      "isPartOf": {
+        "@id": "https://moodblanc.github.io/qtl-safety/#org"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://moodblanc.github.io/qtl-safety/og-image.png",
+        "width": 1200,
+        "height": 630
+      }
     },
     {
-      "@type": "Organization",
+      "@type": "WebApplication",
+      "@id": "https://moodblanc.github.io/qtl-safety/#app",
+      "name": "건물 안전진단 주기 자가진단기",
+      "url": "https://moodblanc.github.io/qtl-safety/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "description": "사용승인일(준공일), 시설물 구분(1·2·3종), 안전등급(A~E)을 입력하면 시특법 기준 정기안전점검·정밀안전점검·정밀안전진단 대상 여부와 예상 기한을 계산합니다.",
+      "featureList": [
+        "1·2·3종 시설물 구분별 점검 대상 판단",
+        "안전등급별 정기안전점검 주기 계산",
+        "최초 정밀안전점검 기한(준공 후 4년 이내) 계산",
+        "1종 시설물 최초 정밀안전진단 기한(준공 후 10년 경과부터 1년 이내) 계산",
+        "전화·메일 견적 문의 연결"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "provider": {
+        "@id": "https://moodblanc.github.io/qtl-safety/#org"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
       "@id": "https://moodblanc.github.io/qtl-safety/#org",
       "name": "(주)큐티엘",
       "alternateName": "QTL",
       "url": "https://www.qtlab.co.kr/",
-      "description": "안전진단전문기관·품질검사전문기관. 정밀안전점검·정밀안전진단과 건설재료 품질시험을 수행합니다.",
+      "image": "https://moodblanc.github.io/qtl-safety/og-image.png",
+      "description": "안전진단전문기관·품질검사전문기관. 건축물 정기안전점검·정밀안전점검·정밀안전진단과 건설재료 품질시험을 수행합니다.",
       "telephone": "+82-31-354-4223",
       "email": "qtl2300@naver.com",
       "address": {
@@ -51,22 +92,82 @@
         "addressRegion": "경기도",
         "addressCountry": "KR"
       },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "화성시"
+        },
+        {
+          "@type": "City",
+          "name": "평택시"
+        },
+        {
+          "@type": "City",
+          "name": "오산시"
+        },
+        {
+          "@type": "City",
+          "name": "수원시"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "경기도"
+        },
+        {
+          "@type": "Country",
+          "name": "대한민국"
+        }
+      ],
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
         "opens": "09:00",
         "closes": "18:00"
       }
     },
     {
-      "@type": "WebApplication",
-      "name": "건물 안전진단 주기 자가진단기",
-      "url": "https://moodblanc.github.io/qtl-safety/",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "All",
-      "inLanguage": "ko-KR",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "provider": { "@id": "https://moodblanc.github.io/qtl-safety/#org" }
+      "@type": "FAQPage",
+      "@id": "https://moodblanc.github.io/qtl-safety/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1종·2종 건축물 기준은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "건축물 기준 1종 시설물은 21층 이상이거나 연면적 5만㎡ 이상, 2종 시설물은 16~20층이거나 연면적 3만~5만㎡ 미만입니다. 3종 시설물은 11~15층 또는 연면적 5천~3만㎡ 규모로 지방자치단체가 지정한 소규모·다중이용 건축물 등입니다. 정확한 구분은 층수·연면적뿐 아니라 용도와 준공 후 경과연수에 따라 달라질 수 있어 전문기관 확인이 필요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정밀안전점검과 정밀안전진단은 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정밀안전점검은 장비와 전문 인력이 투입되어 시설물의 결함과 안전 상태를 확인하는 점검으로, 건축물은 준공 후 4년 이내에 처음 실시하고 이후 안전등급에 따라 2·3·4년 주기로 실시합니다. 정밀안전진단은 구조 안전성을 종합적으로 평가하는 절차로, 1종 시설물은 준공 후 10년이 지난 때부터 1년 이내에 처음 실시하고 이후 4·5·6년 주기로 이어집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "점검 기한이 지났거나 미실시하면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기한이 지나면 지자체의 실태점검·시정 요청 대상이 되고 과태료가 부과될 수 있습니다. 현행 시설물안전법 제67조에 따르면 정기안전점검·정밀안전점검을 실시하지 않으면 2천만원 이하, 정밀안전진단을 실시하지 않으면 3천만원 이하의 과태료가 부과됩니다. 기한이 임박했거나 이미 지났다면 실시 일정을 빠르게 잡는 것이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "화성·평택·동탄·수원 등 수도권 건물은 어디에 의뢰하면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "안전진단전문기관 (주)큐티엘은 경기도 화성시 정남면 구내길 67-32에 있고, 화성·평택·오산·동탄·수원을 비롯한 수도권 현장의 정기안전점검·정밀안전점검·정밀안전진단을 수행합니다. 현대엔지니어링·포스코이앤씨·한화건설·코오롱글로벌 등 1군 건설사 품질시험 실적과 여의도 데이터센터 인접건축물, 동탄숲 생태터널 등 대형 인프라 안전진단 실적을 보유하고 있습니다. 대표번호 031-354-4223 또는 qtl2300@naver.com으로 건물 위치와 사용승인일을 알려주시면 대상 여부와 견적을 무료로 안내해 드립니다."
+          }
+        }
+      ]
     }
   ]
 }
@@ -242,6 +343,25 @@
   .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
   .notice { font-size: 11.5px; color: var(--muted); margin: 12px 0 0; }
   .section { margin-top: 14px; }
+  .lead { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+  .section h3 { font-size: 13.5px; margin: 18px 0 8px; }
+  .section h3:first-of-type { margin-top: 0; }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 4px;
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 540px; }
+  caption { caption-side: top; text-align: left; font-size: 11.5px; color: var(--muted); padding: 9px 12px 7px; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  thead th { background: var(--bg); color: var(--text); font-size: 12px; white-space: nowrap; }
+  tbody th { font-weight: 700; white-space: nowrap; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+  td { color: var(--muted); }
+  .section ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); }
+  .section ul li { margin-bottom: 5px; }
+  .updated { font-size: 11px; color: var(--muted); margin: 12px 0 0; }
   .faq details {
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -398,19 +518,67 @@
     </section>
   </div>
 
-  <section class="card section faq" aria-labelledby="faqHeading">
+  <section class="card section" id="cycle-table" aria-labelledby="tableHeading">
+    <h2 id="tableHeading">시특법 건축물 안전점검·정밀안전진단 주기 요약</h2>
+    <p class="lead">「시설물의 안전 및 유지관리에 관한 특별법(시특법)」 시행령 별표 3의 건축물 기준입니다. 실제 대상과 시기는 시설물 용도·지자체 고시에 따라 달라질 수 있습니다.</p>
+
+    <h3>1. 시설물 종류별 구분 기준 (건축물)</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>건축물 1·2·3종 시설물 구분과 정밀안전진단 의무</caption>
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">대상 기준</th><th scope="col">정밀안전진단</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1종 시설물</th><td>21층 이상 또는 연면적 5만㎡ 이상</td><td>의무 · 준공 후 10년이 지난 때부터 1년 이내 최초 실시</td></tr>
+          <tr><th scope="row">2종 시설물</th><td>16~20층 또는 연면적 3만~5만㎡ 미만</td><td>기본 비대상 (점검 결과 D·E등급 등 필요 시 실시)</td></tr>
+          <tr><th scope="row">3종 시설물</th><td>11~15층 또는 연면적 5천~3만㎡ 규모 등 지자체가 지정한 소규모·다중이용 건축물 (준공 후 15년 경과 등 요건)</td><td>기본 비대상 (점검 결과 C·D·E등급 등 필요 시 실시)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2. 안전등급별 실시 주기</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>안전등급 A~E별 정기안전점검·정밀안전점검·정밀안전진단 주기 (건축물)</caption>
+        <thead>
+          <tr><th scope="col">안전등급</th><th scope="col">정기안전점검</th><th scope="col">정밀안전점검</th><th scope="col">정밀안전진단</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A등급 (우수)</th><td>반기에 1회 이상</td><td>4년에 1회 이상</td><td>6년에 1회 이상</td></tr>
+          <tr><th scope="row">B·C등급 (양호·보통)</th><td>반기에 1회 이상</td><td>3년에 1회 이상</td><td>5년에 1회 이상</td></tr>
+          <tr><th scope="row">D·E등급 (미흡·불량)</th><td>1년에 3회 이상</td><td>2년에 1회 이상</td><td>4년에 1회 이상</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3. 최초 실시 시기</h3>
+    <ul>
+      <li><strong>정기안전점검</strong> — 준공·사용승인 후 안전등급이 지정되기 전까지는 반기에 1회 이상, 이후에는 위 표의 주기대로 실시합니다. D·E등급은 해빙기·우기·동절기 전 각 1회 이상 실시합니다.</li>
+      <li><strong>최초 정밀안전점검</strong> — 준공일 또는 사용승인일을 기준으로 4년 이내에 실시합니다(건축물).</li>
+      <li><strong>최초 정밀안전진단</strong> — 1종 시설물은 준공일 또는 사용승인일 후 10년이 지난 때부터 1년 이내에 실시합니다.</li>
+      <li><strong>3종 시설물의 예외</strong> — 정기안전점검 결과 D·E등급이면 그 점검을 완료한 날부터 1년 이내에 최초 정밀안전점검을 실시합니다.</li>
+    </ul>
+    <p class="updated">※ 위 내용은 2026년 12월 기준 시설물안전법령을 참고해 정리했습니다. 법령 개정 여부는 국가법령정보센터에서 확인하세요.</p>
+  </section>
+
+  <section class="card section faq" id="faq" aria-labelledby="faqHeading">
     <h2 id="faqHeading">자주 묻는 질문</h2>
     <details>
-      <summary>정기안전점검과 정밀안전점검은 무엇이 다른가요?</summary>
-      <p>정기안전점검은 시설물의 외관과 기본적인 안전 상태를 정기적으로 확인하는 점검으로, 안전등급 A·B·C는 반기에 1회 이상, D·E는 연 3회 이상 실시합니다. 정밀안전점검은 장비와 전문 인력이 투입되는 보다 정밀한 점검으로, 건축물은 준공 후 <strong>4년 이내</strong>에 처음 실시하고 이후 안전등급에 따라 4년·3년·2년 주기로 실시합니다.</p>
+      <summary>1종·2종 건축물 기준은 어떻게 되나요?</summary>
+      <p>건축물 기준 <strong>1종 시설물</strong>은 21층 이상이거나 연면적 5만㎡ 이상, <strong>2종 시설물</strong>은 16~20층이거나 연면적 3만~5만㎡ 미만입니다. <strong>3종 시설물</strong>은 11~15층 또는 연면적 5천~3만㎡ 규모로 지방자치단체가 지정한 소규모·다중이용 건축물 등입니다. 정확한 구분은 층수·연면적뿐 아니라 용도와 준공 후 경과연수에 따라 달라질 수 있어 전문기관 확인이 필요합니다.</p>
     </details>
     <details>
-      <summary>우리 건물이 정밀안전진단 대상인지 어떻게 알 수 있나요?</summary>
-      <p>1종 시설물 건축물은 준공일 또는 사용승인일 후 <strong>10년이 지난 때부터 1년 이내</strong>에 최초 정밀안전진단을 실시해야 하고, 이후 안전등급에 따라 6년·5년·4년 주기로 이어집니다. 2종·3종 건축물은 법정 의무 대상은 아니지만, 정밀안전점검 결과 C·D·E등급이거나 증축·용도변경, 중대한 결함이 있을 때 필요할 수 있습니다.</p>
+      <summary>정밀안전점검과 정밀안전진단은 무엇이 다른가요?</summary>
+      <p>정밀안전점검은 장비와 전문 인력이 투입되어 시설물의 결함과 안전 상태를 확인하는 점검으로, 건축물은 준공 후 <strong>4년 이내</strong>에 처음 실시하고 이후 안전등급에 따라 2·3·4년 주기로 실시합니다. 정밀안전진단은 구조 안전성을 종합적으로 평가하는 절차로, 1종 시설물은 준공 후 <strong>10년이 지난 때부터 1년 이내</strong>에 처음 실시하고 이후 4·5·6년 주기로 이어집니다.</p>
     </details>
     <details>
-      <summary>점검 비용과 일정은 어떻게 확인하나요?</summary>
-      <p>비용은 연면적, 구조 형식, 점검 종류와 현장 여건에 따라 달라서 현장 확인 후 산정됩니다. 대표번호 <strong>031-354-4223</strong> 또는 <strong>qtl2300@naver.com</strong>으로 건물 위치와 사용승인일을 알려주시면 대상 여부 확인과 견적을 무료로 안내해 드립니다.</p>
+      <summary>점검 기한이 지났거나 미실시하면 어떻게 되나요?</summary>
+      <p>기한이 지나면 지자체의 실태점검·시정 요청 대상이 되고 과태료가 부과될 수 있습니다. 현행 시설물안전법 제67조에 따르면 정기안전점검·정밀안전점검을 실시하지 않으면 <strong>2천만원 이하</strong>, 정밀안전진단을 실시하지 않으면 <strong>3천만원 이하</strong>의 과태료가 부과됩니다. 기한이 임박했거나 이미 지났다면 실시 일정을 빠르게 잡는 것이 안전합니다.</p>
+    </details>
+    <details>
+      <summary>화성·평택·동탄·수원 등 수도권 건물은 어디에 의뢰하면 되나요?</summary>
+      <p>안전진단전문기관 <strong>(주)큐티엘</strong>은 경기도 화성시 정남면 구내길 67-32에 있고, 화성·평택·오산·동탄·수원을 비롯한 수도권 현장의 정기안전점검·정밀안전점검·정밀안전진단을 수행합니다. 현대엔지니어링·포스코이앤씨·한화건설·코오롱글로벌 등 1군 건설사 품질시험 실적과 여의도 데이터센터 인접건축물, 동탄숲 생태터널 등 대형 인프라 안전진단 실적을 보유하고 있습니다. 대표번호 <strong>031-354-4223</strong> 또는 <strong>qtl2300@naver.com</strong>으로 건물 위치와 사용승인일을 알려주시면 대상 여부와 견적을 무료로 안내해 드립니다.</p>
     </details>
   </section>
 
