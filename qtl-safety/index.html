@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>건물 안전진단 주기 자가진단기 | 정밀안전점검·정밀안전진단 시기 계산 | (주)큐티엘</title>
+<meta name="description" content="건물 사용승인일(준공일)과 시설물 종류, 안전등급만 입력하면 시특법 기준 정기안전점검·정밀안전점검·정밀안전진단 대상 여부와 예상 시기를 바로 확인할 수 있습니다. 안전진단전문기관 (주)큐티엘 무료 견적 문의.">
+<meta name="keywords" content="정밀안전점검 주기, 정밀안전진단 시기, 정기안전점검, 시설물 안전진단, 시특법, 1종 시설물, 2종 시설물, 3종 시설물, 건물 안전점검 비용, 안전진단전문기관, 큐티엘, 화성 안전진단">
+<meta name="robots" content="index, follow">
+<meta name="author" content="(주)큐티엘">
+<meta name="naver-site-verification" content="d29b27e8d1bab15ccdd510482d6bd0015e36919f">
+<meta name="theme-color" content="#0f2942">
+<link rel="canonical" href="https://moodblanc.github.io/qtl-safety/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="건물 안전진단 주기 자가진단기 | (주)큐티엘">
+<meta property="og:description" content="사용승인일과 시설물 종류만 입력하면 정밀안전점검·정밀안전진단 예상 시기가 바로 계산됩니다. 안전진단전문기관 (주)큐티엘.">
+<meta property="og:url" content="https://moodblanc.github.io/qtl-safety/">
+<meta property="og:site_name" content="(주)큐티엘 안전진단">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="건물 안전진단 주기 자가진단기 | (주)큐티엘">
+<meta name="twitter:description" content="사용승인일과 시설물 종류만 입력하면 정밀안전점검·정밀안전진단 예상 시기가 바로 계산됩니다.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://moodblanc.github.io/qtl-safety/#webpage",
+      "url": "https://moodblanc.github.io/qtl-safety/",
+      "name": "건물 안전진단 주기 자가진단기 | (주)큐티엘",
+      "description": "건물 사용승인일과 시설물 종류, 안전등급으로 정기안전점검·정밀안전점검·정밀안전진단 대상 여부와 예상 시기를 계산하는 무료 도구",
+      "inLanguage": "ko-KR",
+      "isPartOf": { "@id": "https://moodblanc.github.io/qtl-safety/#org" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://moodblanc.github.io/qtl-safety/#org",
+      "name": "(주)큐티엘",
+      "alternateName": "QTL",
+      "url": "https://www.qtlab.co.kr/",
+      "description": "안전진단전문기관·품질검사전문기관. 정밀안전점검·정밀안전진단과 건설재료 품질시험을 수행합니다.",
+      "telephone": "+82-31-354-4223",
+      "email": "qtl2300@naver.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "구내길 67-32",
+        "addressLocality": "정남면, 화성시",
+        "addressRegion": "경기도",
+        "addressCountry": "KR"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "건물 안전진단 주기 자가진단기",
+      "url": "https://moodblanc.github.io/qtl-safety/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "provider": { "@id": "https://moodblanc.github.io/qtl-safety/#org" }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --navy: #0f2942;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --card: #151e32;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #27344e;
+      --navy: #1e3a5f;
+      --accent: #3b82f6;
+      --accent-soft: #1e293b;
+      --ok: #34d399;
+      --ok-soft: #064e3b;
+      --warn: #fbbf24;
+      --warn-soft: #451a03;
+      --danger: #f87171;
+      --danger-soft: #450a0a;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    background: var(--navy);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 20px 18px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.16);
+    color: #e0f2fe;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 9px;
+  }
+  header h1 { font-size: 22px; margin: 0 0 7px; letter-spacing: -0.02em; line-height: 1.35; }
+  header p { font-size: 13px; margin: 0; color: #cbd5e1; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: 340px 1fr; align-items: start; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .card h2 { font-size: 15px; margin: 0 0 12px; }
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .status-banner {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .status-banner.ok { background: var(--ok-soft); color: var(--ok); }
+  .status-banner.warn { background: var(--warn-soft); color: var(--warn); }
+  .status-banner.danger { background: var(--danger-soft); color: var(--danger); }
+  .result-list { display: flex; flex-direction: column; gap: 10px; }
+  .res-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .res-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .res-title { font-size: 14px; font-weight: 700; }
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .res-desc { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .cta-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+  }
+  .cta-box h3 { font-size: 14px; margin: 0 0 6px; }
+  .cta-box p { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+  .trust-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .trust-tags span {
+    font-size: 11px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 8px;
+    color: var(--text);
+  }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+  .notice { font-size: 11.5px; color: var(--muted); margin: 12px 0 0; }
+  .section { margin-top: 14px; }
+  .faq details {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--card);
+    margin-bottom: 8px;
+  }
+  .faq summary {
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: " +"; color: var(--accent); font-weight: 700; }
+  .faq details[open] summary::after { content: " −"; }
+  .faq p { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .faq p strong { color: var(--text); }
+  footer {
+    margin-top: 18px;
+    padding: 18px 4px 0;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  footer strong { color: var(--text); }
+  footer a { color: var(--muted); }
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--card);
+    border-radius: 16px;
+    max-width: 460px;
+    width: 100%;
+    padding: 18px;
+    border: 1px solid var(--border);
+    max-height: 90vh;
+    overflow: auto;
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 16px; }
+  .modal p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+  .copy-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+    color: var(--text);
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .modal-actions .btn { flex: 1 1 130px; }
+  .toast { font-size: 12px; color: var(--ok); font-weight: 600; margin: 0 0 8px; display: none; }
+  .toast.show { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">안전진단전문기관 · 품질검사전문기관 (주)큐티엘</span>
+    <h1>🏗️ 우리 건물 안전진단 주기 자가진단기</h1>
+    <p>시설물 규모와 사용승인일(준공일)을 입력하면 정밀안전점검·정밀안전진단 예상 시기를 바로 확인할 수 있어요.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="inputHeading">
+      <h2 id="inputHeading">건물 기본 정보 입력</h2>
+      <div class="field">
+        <label for="facilityType">시설물 구분 (건축물 기준)</label>
+        <select id="facilityType">
+          <option value="1" selected>1종 시설물 (21층 이상 또는 연면적 5만㎡ 이상)</option>
+          <option value="2">2종 시설물 (16~20층 또는 연면적 3만~5만㎡ 미만)</option>
+          <option value="3">3종 시설물 (소규모 공공·다중이용·지정 건축물)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="approvalDate">사용승인일 (준공일)</label>
+        <input type="date" id="approvalDate" value="2016-06-15">
+      </div>
+      <div class="field">
+        <label for="grade">현재 안전등급</label>
+        <select id="grade">
+          <option value="A">A등급 (우수)</option>
+          <option value="B" selected>B등급 (양호)</option>
+          <option value="C">C등급 (보통)</option>
+          <option value="D">D등급 (미흡)</option>
+          <option value="E">E등급 (불량)</option>
+        </select>
+      </div>
+      <p class="notice">
+        ※ 「시설물의 안전 및 유지관리에 관한 특별법(시특법)」 일반 건축물 기준 참고용입니다. 시설물 세부 유형·지자체 고시에 따라 달라질 수 있어요.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="resultHeading">
+      <h2 id="resultHeading">진단 결과 &amp; 예상 일정</h2>
+      <div id="statusBanner" class="status-banner warn" role="status"></div>
+
+      <div class="result-list">
+        <div class="res-item">
+          <div class="res-top">
+            <span class="res-title">1. 정기안전점검</span>
+            <span class="pill" id="regularPill">반기 1회</span>
+          </div>
+          <p class="res-desc" id="regularDesc"></p>
+        </div>
+
+        <div class="res-item">
+          <div class="res-top">
+            <span class="res-title">2. 정밀안전점검</span>
+            <span class="pill" id="preciseCheckPill">준공 후 4년 이내</span>
+          </div>
+          <p class="res-desc" id="preciseCheckDesc"></p>
+        </div>
+
+        <div class="res-item">
+          <div class="res-top">
+            <span class="res-title">3. 정밀안전진단</span>
+            <span class="pill" id="diagnosisPill">준공 후 10년 경과</span>
+          </div>
+          <p class="res-desc" id="diagnosisDesc"></p>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <h3>📞 (주)큐티엘 안전진단부에 무료 견적·일정 문의하기</h3>
+        <p>1군 건설사·대형 인프라 실적을 보유한 국가공인 전문기관이 우리 건물 대상 여부부터 견적까지 바로 안내해 드려요.</p>
+        <div class="trust-tags">
+          <span>현대엔지니어링</span>
+          <span>포스코이앤씨</span>
+          <span>한화건설</span>
+          <span>여의도 데이터센터</span>
+          <span>동탄숲 생태터널</span>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="tel:031-354-4223">📞 031-354-4223 전화 문의</a>
+          <a class="btn btn-ghost" id="mailtoLink" href="mailto:qtl2300@naver.com">✉️ 메일 문의</a>
+          <button type="button" class="btn btn-ghost" id="openMailModalBtn">✉️ 문의 양식으로 보내기</button>
+          <a class="btn btn-ghost" href="https://www.qtlab.co.kr/" target="_blank" rel="noopener">🌐 홈페이지 보기</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card section faq" aria-labelledby="faqHeading">
+    <h2 id="faqHeading">자주 묻는 질문</h2>
+    <details>
+      <summary>정기안전점검과 정밀안전점검은 무엇이 다른가요?</summary>
+      <p>정기안전점검은 시설물의 외관과 기본적인 안전 상태를 정기적으로 확인하는 점검으로, 안전등급 A·B·C는 반기에 1회 이상, D·E는 연 3회 이상 실시합니다. 정밀안전점검은 장비와 전문 인력이 투입되는 보다 정밀한 점검으로, 건축물은 준공 후 <strong>4년 이내</strong>에 처음 실시하고 이후 안전등급에 따라 4년·3년·2년 주기로 실시합니다.</p>
+    </details>
+    <details>
+      <summary>우리 건물이 정밀안전진단 대상인지 어떻게 알 수 있나요?</summary>
+      <p>1종 시설물 건축물은 준공일 또는 사용승인일 후 <strong>10년이 지난 때부터 1년 이내</strong>에 최초 정밀안전진단을 실시해야 하고, 이후 안전등급에 따라 6년·5년·4년 주기로 이어집니다. 2종·3종 건축물은 법정 의무 대상은 아니지만, 정밀안전점검 결과 C·D·E등급이거나 증축·용도변경, 중대한 결함이 있을 때 필요할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>점검 비용과 일정은 어떻게 확인하나요?</summary>
+      <p>비용은 연면적, 구조 형식, 점검 종류와 현장 여건에 따라 달라서 현장 확인 후 산정됩니다. 대표번호 <strong>031-354-4223</strong> 또는 <strong>qtl2300@naver.com</strong>으로 건물 위치와 사용승인일을 알려주시면 대상 여부 확인과 견적을 무료로 안내해 드립니다.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p><strong>(주)큐티엘</strong> · 안전진단전문기관 · 품질검사전문기관<br>
+    경기도 화성시 정남면 구내길 67-32 · 대표전화 <a href="tel:031-354-4223">031-354-4223</a> · <a href="mailto:qtl2300@naver.com">qtl2300@naver.com</a><br>
+    상담시간 09:00~18:00 (주말·공휴일 제외) · <a href="https://www.qtlab.co.kr/" target="_blank" rel="noopener">www.qtlab.co.kr</a></p>
+    <p>본 자가진단기는 참고용 정보를 제공하며, 법적 의무 이행 여부를 확정하지 않습니다. 실제 점검 대상과 시기는 시설물 유형·지자체 고시에 따라 달라질 수 있으니 전문기관 상담을 통해 확인하세요.</p>
+  </footer>
+</div>
+
+<div class="modal-bg" id="mailModalBg" role="dialog" aria-modal="true" aria-labelledby="mailModalTitle">
+  <div class="modal">
+    <h3 id="mailModalTitle">✉️ (주)큐티엘 안전진단 문의 양식</h3>
+    <p>받는 사람: <strong style="color:var(--text);-webkit-user-select:text;user-select:text;">qtl2300@naver.com</strong><br><span style="font-size:11.5px;">입력하신 내용이 아래 양식에 자동으로 채워집니다. 그대로 보내시거나, 복사해서 메일로 보내실 수 있어요.</span></p>
+    <div class="copy-box" id="mailTemplateText"></div>
+    <p class="toast" id="copyToast">양식을 복사했어요. 메일에 붙여넣어 주세요.</p>
+    <div class="modal-actions">
+      <a class="btn btn-primary" id="sendMailBtn" href="mailto:qtl2300@naver.com">메일 앱으로 보내기</a>
+      <button type="button" class="btn btn-ghost" id="copyMailBtn">내용 복사</button>
+      <button type="button" class="btn btn-ghost" id="closeMailModalBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const typeEl = document.getElementById("facilityType");
+  const dateEl = document.getElementById("approvalDate");
+  const gradeEl = document.getElementById("grade");
+
+  function load(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  typeEl.value = load("qtl_type", "1");
+  dateEl.value = load("qtl_date", "2016-06-15");
+  gradeEl.value = load("qtl_grade", "B");
+
+  function addYears(dateStr, years) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const dt = new Date(y + years, m - 1, d);
+    return `${dt.getFullYear()}.${String(dt.getMonth() + 1).padStart(2, "0")}.${String(dt.getDate()).padStart(2, "0")}`;
+  }
+
+  function render() {
+    const t = typeEl.value;
+    const d = dateEl.value || "2016-06-15";
+    const g = gradeEl.value;
+
+    const [y, m, day] = d.split("-").map(Number);
+    const appDate = new Date(y, m - 1, day);
+    const now = new Date();
+    const yearsPassed = (now - appDate) / (1000 * 60 * 60 * 24 * 365.25);
+
+    const banner = document.getElementById("statusBanner");
+    if (t === "1" && yearsPassed >= 10) {
+      banner.className = "status-banner danger";
+      banner.textContent = `준공 후 약 ${yearsPassed.toFixed(1)}년 경과 · 1종 시설물 정밀안전진단 대상 시기입니다.`;
+    } else if ((t === "1" || t === "2") && yearsPassed >= 3.5) {
+      banner.className = "status-banner warn";
+      banner.textContent = `준공 후 약 ${yearsPassed.toFixed(1)}년 경과 · 정밀안전점검 주기 도래 여부를 확인해 보세요.`;
+    } else {
+      banner.className = "status-banner ok";
+      banner.textContent = `준공 후 약 ${Math.max(0, yearsPassed).toFixed(1)}년 경과 · 정기안전점검 일정을 챙겨주세요.`;
+    }
+
+    const regFreq = (g === "D" || g === "E") ? "연 3회 이상 (D·E등급)" : (t === "3" ? "연 2회 (반기 1회)" : "반기 1회 이상");
+    document.getElementById("regularPill").textContent = regFreq;
+    document.getElementById("regularDesc").textContent =
+      `현재 ${g}등급 기준 정기안전점검을 ${regFreq} 실시해야 합니다. 외관 조사와 기본 안전 상태 확인이 포함됩니다.`;
+
+    const checkCycle = g === "A" ? "4년마다" : (g === "B" || g === "C") ? "3년마다" : "2년마다";
+    document.getElementById("preciseCheckPill").textContent = t === "3" ? "지정 대상 확인 필요" : `최초 4년 이내 · 이후 ${checkCycle}`;
+    document.getElementById("preciseCheckDesc").textContent =
+      t === "3"
+        ? `3종 시설물은 지자체 지정 여부 및 노후도에 따라 정밀안전점검 실시 여부가 달라집니다.`
+        : `최초 정밀안전점검 기한: ${addYears(d, 4)} 까지. 이후 ${g}등급 기준 ${checkCycle} 주기적으로 실시합니다.`;
+
+    const diagCycle = g === "A" ? "6년마다" : (g === "B" || g === "C") ? "5년마다" : "4년마다";
+    document.getElementById("diagnosisPill").textContent = t === "1" ? `10년 경과 · 이후 ${diagCycle}` : "2·3종 기본 비대상";
+    document.getElementById("diagnosisDesc").textContent =
+      t === "1"
+        ? `1종 시설물 최초 정밀안전진단 기한: ${addYears(d, 10)} ~ ${addYears(d, 11)} 사이(10년 지난 날부터 1년 이내). 이후 ${diagCycle} 실시합니다.`
+        : `2종·3종 건축물은 법정 의무 정밀안전진단 기본 대상은 아니나, 중대 결함이나 증축·용도변경 시 필요할 수 있습니다.`;
+
+    return {
+      typeText: typeEl.options[typeEl.selectedIndex].text,
+      date: d,
+      grade: g
+    };
+  }
+
+  function mailBody(info) {
+    return `[안전진단·점검 견적 문의]
+- 시설물 구분: ${info.typeText}
+- 사용승인일(준공일): ${info.date}
+- 현재 안전등급: ${info.grade}등급
+- 건물 위치/연락처: (여기에 입력해 주세요)
+
+위 건물의 점검 대상 여부 및 견적·일정 상담을 요청드립니다.`;
+  }
+
+  function mailHref(info) {
+    const subject = `[안전진단 문의] ${info.typeText.split(" (")[0]} · 준공 ${info.date}`;
+    return "mailto:qtl2300@naver.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(mailBody(info));
+  }
+
+  typeEl.addEventListener("change", () => { save("qtl_type", typeEl.value); render(); });
+  dateEl.addEventListener("change", () => { save("qtl_date", dateEl.value); render(); });
+  gradeEl.addEventListener("change", () => { save("qtl_grade", gradeEl.value); render(); });
+
+  const mailModalBg = document.getElementById("mailModalBg");
+  const mailTemplateText = document.getElementById("mailTemplateText");
+  const sendMailBtn = document.getElementById("sendMailBtn");
+  const copyToast = document.getElementById("copyToast");
+  const openBtn = document.getElementById("openMailModalBtn");
+
+  function openModal() {
+    const info = render();
+    mailTemplateText.textContent = mailBody(info);
+    sendMailBtn.href = mailHref(info);
+    copyToast.classList.remove("show");
+    mailModalBg.classList.add("open");
+    document.getElementById("closeMailModalBtn").focus();
+  }
+  function closeModal() {
+    mailModalBg.classList.remove("open");
+    openBtn.focus();
+  }
+
+  openBtn.addEventListener("click", openModal);
+  document.getElementById("closeMailModalBtn").addEventListener("click", closeModal);
+  mailModalBg.addEventListener("click", (e) => {
+    if (e.target === mailModalBg) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mailModalBg.classList.contains("open")) closeModal();
+  });
+
+  document.getElementById("copyMailBtn").addEventListener("click", async () => {
+    const text = mailTemplateText.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyToast.classList.add("show");
+    } catch (e) {
+      const range = document.createRange();
+      range.selectNodeContents(mailTemplateText);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      copyToast.textContent = "양식을 선택했어요. 복사해서 메일로 보내 주세요.";
+      copyToast.classList.add("show");
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
