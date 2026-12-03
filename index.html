@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="naver-site-verification" content="d29b27e8d1bab15ccdd510482d6bd0015e36919f" />
+<title>약사 검증 건강·의약 웹 도구 모음 | moodblanc</title>
+<meta name="description" content="약사가 직접 검증한 건강·의약 계산기와 정보 도구를 한곳에 모았습니다. 위고비·마운자로 스케줄 &amp; 비용 계산기부터 하나씩 추가해 나갑니다.">
+<meta name="keywords" content="약사, 건강 계산기, 의약 정보, 위고비, 마운자로, 비만 치료제, 증량 스케줄, 비용 계산기">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://moodblanc.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="약사 검증 건강·의약 웹 도구 모음 | moodblanc">
+<meta property="og:description" content="약사가 직접 검증한 건강·의약 계산기와 정보 도구를 한곳에 모았습니다.">
+<meta property="og:url" content="https://moodblanc.github.io/">
+<meta property="og:site_name" content="moodblanc 건강·의약 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="약사 검증 건강·의약 웹 도구 모음">
+<meta name="twitter:description" content="약사가 직접 검증한 건강·의약 계산기와 정보 도구를 한곳에 모았습니다.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://moodblanc.github.io/#website",
+  "name": "moodblanc 건강·의약 도구",
+  "url": "https://moodblanc.github.io/",
+  "description": "약사가 검증한 건강·의약 계산기와 정보 도구 모음",
+  "inLanguage": "ko-KR",
+  "publisher": {
+    "@type": "Organization",
+    "name": "moodblanc",
+    "url": "https://moodblanc.github.io/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --accent-text: #1d4ed8;
+    --ok: #10b981;
+    --ok-soft: #ecfdf5;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120;
+      --card: #151e32;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #27344e;
+      --accent: #3b82f6;
+      --accent-soft: #1e293b;
+      --accent-text: #60a5fa;
+      --ok: #34d399;
+      --ok-soft: #064e3b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 20px 72px; }
+  header { text-align: center; margin-bottom: 44px; }
+  .badge {
+    display: inline-block;
+    font-size: 13px; font-weight: 700;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+  }
+  h1 { font-size: 30px; line-height: 1.35; margin: 0 0 12px; letter-spacing: -0.01em; }
+  header p { color: var(--muted); font-size: 15px; margin: 0 auto; max-width: 520px; }
+  h2 { font-size: 18px; margin: 0 0 16px; }
+  .card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover, .card:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(37, 99, 235, .12);
+    outline: none;
+  }
+  .card-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .card-title { font-size: 21px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+  .tag {
+    font-size: 12px; font-weight: 700;
+    color: #0b7a55; background: var(--ok-soft);
+    border-radius: 999px; padding: 3px 10px;
+  }
+  .card p { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .card .features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .card .features span {
+    font-size: 13px; color: var(--accent-text); background: var(--accent-soft);
+    border-radius: 8px; padding: 5px 10px;
+  }
+  .go { font-weight: 700; font-size: 15px; color: var(--accent-text); }
+  .go::after { content: " →"; }
+  .soon {
+    margin-top: 18px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer {
+    margin-top: 56px; padding-top: 22px;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 13px;
+    text-align: center;
+  }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--muted); }
+  @media (max-width: 480px) {
+    .wrap { padding: 40px 16px 56px; }
+    h1 { font-size: 25px; }
+    .card { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">약사 검증 · 무료 도구</span>
+    <h1>건강·의약 웹 도구 모음</h1>
+    <p>약사가 직접 검증한 계산기와 정보 도구를 한곳에 모았습니다. 복잡한 복약 일정과 비용을 직접 계산하지 마세요.</p>
+  </header>
+
+  <main>
+    <h2>운영 중인 도구</h2>
+    <a class="card" href="https://moodblanc.github.io/glp1-calculator/">
+      <div class="card-top">
+        <h3 class="card-title">위고비·마운자로 스케줄 &amp; 비용 계산기</h3>
+        <span class="tag">운영 중</span>
+      </div>
+      <p>첫 주사일과 목표 기간만 입력하면 표준 증량 스케줄, 주사 부위 로테이션, 필요 펜 수와 총 예상 비용이 바로 계산됩니다.</p>
+      <div class="features">
+        <span>4주 단위 증량표</span>
+        <span>주사 부위 로테이션</span>
+        <span>총 예상 비용</span>
+        <span>주차별 복약 기록</span>
+      </div>
+      <span class="go">계산기 열기</span>
+    </a>
+
+    <div class="soon">새 도구를 준비하고 있습니다. 약사 관점에서 실제로 자주 쓰는 계산기부터 차례로 추가할 예정입니다.</div>
+  </main>
+
+  <footer>
+    <p>본 사이트의 도구는 정보 제공 목적이며, 진료·처방을 대신하지 않습니다. 복약 변경은 반드시 의사·약사와 상의하세요.</p>
+    <p>© 2026 moodblanc · <a href="https://moodblanc.github.io/glp1-calculator/">위고비·마운자로 계산기</a></p>
+  </footer>
+</div>
+</body>
+</html>
