@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>정상혁 공약집 · 공주농협</title>
+<meta name="description" content="농협을 아는 사람, 조합원을 잇는 정상혁 — 어르신 맞춤 큰 글씨 모바일 공약집(시안)">
+
+<!-- 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="정상혁 공약집 · 공주농협">
+<meta property="og:description" content="농협을 아는 사람, 조합원을 잇는 정상혁 — 어르신 맞춤 큰 글씨 모바일 공약집(시안)">
+<meta property="og:url" content="https://moodblanc.github.io/gongju-nonghyup/">
+<meta property="og:image" content="https://moodblanc.github.io/gongju-nonghyup/cover-clean.jpg">
+<meta property="og:image:width" content="350">
+<meta property="og:image:height" content="360">
+<meta property="og:image:alt" content="정상혁 공약집 표지">
+<meta property="og:site_name" content="정상혁 공약집 · 공주농협">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="정상혁 공약집 · 공주농협">
+<meta name="twitter:description" content="농협을 아는 사람, 조합원을 잇는 정상혁 — 어르신 맞춤 큰 글씨 모바일 공약집(시안)">
+<meta name="twitter:image" content="https://moodblanc.github.io/gongju-nonghyup/cover-clean.jpg">
+
+<!-- 웹폰트(미니앱과 같은 글꼴) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Hahmlet:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --paper: #ffffff;
+    --text: #111827;
+    --muted: #374151;
+    --green: #0f5132;
+    --green-mid: #198754;
+    --green-soft: rgba(25, 135, 84, 0.10);
+    --blue: #0b4f8c;
+    --orange: #c2410c;
+    --border: #cbd5e1;
+    --fs-base: 18px;
+  }
+  body.fs-sm { --fs-base: 16px; }
+  body.fs-md { --fs-base: 19px; }
+  body.fs-lg { --fs-base: 22px; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 10px calc(14px + env(safe-area-inset-bottom));
+  }
+  .topbar {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(255,255,255,0.95);
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .page-indicator {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .fs-controls { display: flex; gap: 4px; align-items: center; }
+  .fs-controls span { font-size: 12px; color: var(--muted); margin-right: 4px; font-weight: 700; }
+  .fs-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .fs-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+  .book-stage {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+    perspective: 1600px;
+    display: flex;
+    flex-direction: column;
+  }
+  .book-frame {
+    position: relative;
+    flex: 1;
+    min-height: 550px;
+    transform-style: preserve-3d;
+  }
+  .page {
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    border-radius: 4px 16px 16px 4px;
+    border: 1px solid #cbd5e1;
+    border-left: 7px solid var(--green);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16), inset 14px 0 22px -16px rgba(0,0,0,0.18);
+    overflow: hidden;
+    backface-visibility: hidden;
+    transform-origin: left center;
+    transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.42s ease;
+    pointer-events: none;
+    opacity: 0;
+    transform: rotateY(14deg) scale(0.98);
+    display: flex;
+    flex-direction: column;
+  }
+  .page.active {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+    pointer-events: auto;
+    z-index: 3;
+  }
+  .page.flipped {
+    opacity: 0;
+    transform: rotateY(-110deg);
+    z-index: 4;
+  }
+
+  /* Pinterest-style clean NH cover layout */
+  .nh-cover {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #ffffff;
+  }
+  .nh-cover-top {
+    padding: 20px 18px 4px;
+    text-align: center;
+  }
+  .nh-kicker-line {
+    font-size: calc(var(--fs-base) * 0.92);
+    font-weight: 800;
+    color: #1f2937;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .nh-hl {
+    display: inline-block;
+    background: #0054a6;
+    color: #fff;
+    padding: 2px 9px;
+    border-radius: 4px;
+    margin: 0 2px;
+  }
+  .nh-main-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nh-main-title {
+    font-family: "Do Hyeon", "Noto Sans KR", Pretendard, sans-serif;
+    font-size: calc(var(--fs-base) * 2.25);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #111827;
+  }
+  .nh-main-title .nh-green { color: #008744; }
+  .nh-bracket {
+    display: inline-block;
+    border-left: 3px solid #008744;
+    border-right: 3px solid #008744;
+    padding: 2px 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #0054a6;
+    text-align: left;
+  }
+  .nh-photo-stage {
+    position: relative;
+    flex: 1;
+    min-height: 220px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    padding: 8px 16px 0;
+    background: #ffffff;
+  }
+  .nh-photo-stage img {
+    height: 100%;
+    max-height: 270px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    display: block;
+  }
+  .nh-role-tag {
+    position: absolute;
+    right: 14px;
+    bottom: 0;
+    background: #f8fafc;
+    color: #0054a6;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 5px 14px 4px 18px;
+    clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%);
+    border-top: 2px solid #f59e0b;
+  }
+  .nh-banner {
+    background: linear-gradient(135deg, #008744 0%, #006b4e 55%, #0054a6 100%);
+    border-top: 4px solid #f59e0b;
+    padding: 16px 16px 14px;
+    text-align: center;
+    color: #fff;
+  }
+  .nh-banner-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .nh-num-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: #ffffff;
+    color: #0054a6;
+    font-family: "Do Hyeon", "Noto Sans KR", Pretendard, sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+  }
+  .nh-cand-name {
+    font-family: "Do Hyeon", "Noto Sans KR", Pretendard, sans-serif;
+    font-size: calc(var(--fs-base) * 2.45);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: #ffffff;
+  }
+  .nh-banner-hint {
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.88);
+  }
+
+  /* Inside pages with transparent photo watermark behind text */
+  .inner-wm {
+    position: absolute;
+    right: 6px;
+    bottom: 0;
+    width: 62%;
+    max-height: 75%;
+    object-fit: contain;
+    object-position: right bottom;
+    opacity: 0.16;
+    filter: contrast(1.05);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .inner-wm.greeting {
+    opacity: 0.22;
+    width: 58%;
+    max-height: 74%;
+  }
+  .inner-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.86) 55%, rgba(255,255,255,0.45) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .inner-scroll {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 18px 24px;
+  }
+
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .kicker.orange {
+    color: var(--orange);
+    background: rgba(194, 65, 12, 0.1);
+  }
+  .kicker.blue {
+    color: var(--blue);
+    background: rgba(11, 79, 140, 0.1);
+  }
+  .kicker.purple {
+    color: #7e22ce;
+    background: rgba(126, 34, 206, 0.1);
+  }
+  .page.sec-1 { border-left-color: #008744; }
+  .page.sec-2 { border-left-color: #ea580c; }
+  .page.sec-3 { border-left-color: #0284c7; }
+  .page.sec-4 { border-left-color: #7e22ce; }
+  .page-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--green);
+    padding-bottom: 10px;
+  }
+  .big-num {
+    font-family: "Do Hyeon", "Noto Sans KR", Pretendard, sans-serif;
+    font-size: calc(var(--fs-base) * 2.1);
+    color: var(--green-mid);
+    line-height: 1;
+  }
+  .page-title {
+    font-family: Hahmlet, "Noto Sans KR", Pretendard, sans-serif;
+    font-size: calc(var(--fs-base) * 1.25);
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 0;
+    color: #0f172a;
+  }
+  .sub-lead {
+    font-size: calc(var(--fs-base) * 0.95);
+    font-weight: 700;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+
+  p {
+    font-size: var(--fs-base);
+    line-height: 1.72;
+    margin: 0 0 12px;
+    color: #1f2937;
+  }
+
+  .pledge-item {
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(15, 81, 50, 0.16);
+    border-left: 4px solid var(--green-mid);
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+  }
+  .pledge-item.orange { border-left-color: #ea580c; border-color: rgba(234, 88, 12, 0.22); }
+  .pledge-item.blue { border-left-color: #0284c7; border-color: rgba(2, 132, 199, 0.22); }
+  .pledge-item.purple { border-left-color: #7e22ce; border-color: rgba(126, 34, 206, 0.22); }
+  .pledge-item strong {
+    display: block;
+    font-size: var(--fs-base);
+    color: #0f172a;
+    margin-bottom: 3px;
+    line-height: 1.4;
+  }
+  .pledge-item span {
+    display: block;
+    font-size: calc(var(--fs-base) * 0.86);
+    color: #374151;
+    line-height: 1.5;
+  }
+
+  .bio-block {
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .bio-block h3 {
+    margin: 0 0 8px;
+    font-size: calc(var(--fs-base) * 0.95);
+    font-weight: 800;
+    color: var(--green);
+  }
+  .bio-list {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .bio-list li {
+    font-size: calc(var(--fs-base) * 0.92);
+    line-height: 1.6;
+    margin-bottom: 5px;
+    color: #1f2937;
+  }
+
+  .sign-off {
+    margin-top: 16px;
+    font-family: Hahmlet, "Noto Sans KR", Pretendard, sans-serif;
+    font-size: calc(var(--fs-base) * 1.15);
+    font-weight: 800;
+    color: var(--green);
+    text-align: right;
+  }
+
+  .final-photo {
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    object-position: center 15%;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+  }
+
+  .nav-bar {
+    max-width: 600px;
+    width: 100%;
+    margin: 10px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .nav-btn {
+    padding: 14px 12px;
+    border-radius: 14px;
+    border: none;
+    font-family: inherit;
+    font-size: 16.5px;
+    font-weight: 800;
+    cursor: pointer;
+    background: var(--green);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(15, 81, 50, 0.24);
+  }
+  .nav-btn.prev {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: none;
+  }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    transition: all 0.2s;
+  }
+  .dot.active { width: 22px; background: var(--green); }
+</style>
+</head>
+<body class="fs-md">
+  <div class="topbar">
+    <div class="page-indicator" id="pageIndicator">1 / 8 쪽</div>
+    <div class="fs-controls">
+      <span>글씨</span>
+      <button type="button" class="fs-btn" data-fs="fs-sm">보통</button>
+      <button type="button" class="fs-btn active" data-fs="fs-md">크게</button>
+      <button type="button" class="fs-btn" data-fs="fs-lg">왕크게</button>
+    </div>
+  </div>
+
+  <div class="book-stage" id="bookStage">
+    <div class="book-frame">
+      <!-- 1쪽: 핀터레스트 스타일 + 농협 시그니처 컬러 표지 -->
+      <section class="page active" data-page="0">
+        <div class="nh-cover">
+          <div class="nh-cover-top">
+            <div class="nh-kicker-line">
+              농협의 길은 <span class="nh-hl">조합원으로부터</span> 나온다
+            </div>
+            <div class="nh-main-row">
+              <div class="nh-main-title">오직<span class="nh-green">공주농협</span></div>
+              <div class="nh-bracket">36년<br>농협 외길<br><span style="color:#008744;">실무형 일꾼</span></div>
+            </div>
+          </div>
+          <div class="nh-photo-stage">
+            <img src="cover-clean.jpg" alt="정상혁 사진">
+            <div class="nh-role-tag">공주농협 조합장 후보 (시안)</div>
+          </div>
+          <div class="nh-banner">
+            <div class="nh-banner-row">
+              <span class="nh-num-box">1</span>
+              <span class="nh-cand-name">정상혁</span>
+            </div>
+            <div class="nh-banner-hint">👉 화면을 왼쪽으로 넘기거나 '다음 장 ▶'을 누르세요</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2쪽: 인사말 (글 뒤에 깔끔한 사진 은은하게) -->
+      <section class="page" data-page="1">
+        <img class="inner-wm greeting" src="cover-clean.jpg" alt="">
+        <div class="inner-veil"></div>
+        <div class="inner-scroll">
+          <span class="kicker">조합원님께 올리는 글</span>
+          <div class="page-head">
+            <h2 class="page-title">마음을 모아야<br>농협의 길이 열립니다</h2>
+          </div>
+          <p><strong>"가화만사성"</strong>이라고 했습니다. 농협도 임직원과 조합원의 마음이 하나로 모일 때 비로소 큰일을 해낼 수 있습니다.</p>
+          <p>공주농협과 계룡농협에서 <strong>36년 동안</strong> 신용·경제·마트·판매사업을 두루 맡았습니다. 계룡에서는 딸기공동선별회를, 공주에서는 밤 소포장 사업을 키우기 위해 현장을 뛰었습니다.</p>
+          <p>지금 공주농협에는 거창한 구호보다 <strong>사람을 잇는 리더십, 미뤄온 일을 끝내는 실무</strong>가 필요합니다. 결정한 일은 끝까지 책임지겠습니다.</p>
+          <div class="sign-off">정상혁 올림</div>
+        </div>
+      </section>
+
+      <!-- 3쪽: 걸어온 길 (글 뒤에 깔끔한 사진) -->
+      <section class="page" data-page="2">
+        <img class="inner-wm" src="cover-clean.jpg" alt="">
+        <div class="inner-veil"></div>
+        <div class="inner-scroll">
+          <span class="kicker">36년 농협 외길</span>
+          <div class="page-head">
+            <h2 class="page-title">농협을 아는 사람,<br>조합원을 잇는 정상혁</h2>
+          </div>
+          <div class="bio-block">
+            <h3>주요 경력</h3>
+            <ul class="bio-list">
+              <li>전) 공주농협 상무 · 공주농협 근무</li>
+              <li>전) 계룡농협 과장</li>
+              <li>전) 공주생명과학고등학교 운영위원</li>
+              <li>현) 월송동 주민자치회 감사 · 강북발전협의회 회원</li>
+            </ul>
+          </div>
+          <div class="bio-block">
+            <h3>학력 및 수상</h3>
+            <ul class="bio-list">
+              <li>공주대학교 경영행정대학원 경영학 석사</li>
+              <li>한국방송통신대 농학과 · 연암축산원예전문대 원예학과</li>
+              <li>농협중앙회장상 · 충남도지사상 · 국회의원상 · 농림식품장관상</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4쪽: 약속 01 (초록) -->
+      <section class="page sec-1" data-page="3">
+        <img class="inner-wm" src="cover-clean.jpg" alt="">
+        <div class="inner-veil"></div>
+        <div class="inner-scroll">
+          <span class="kicker">약속 01 · 생활거점</span>
+          <div class="page-head" style="border-bottom-color:#008744;">
+            <span class="big-num" style="color:#008744;">01</span>
+            <h2 class="page-title">한층 가까운 농협<br><span style="font-size:0.78em;color:var(--muted);">발걸음부터 편하게</span></h2>
+          </div>
+          <div class="pledge-item">
+            <strong>경제사업소 1층 이전·확장</strong>
+            <span>계단 오르내리지 않게 어르신 편한 동선으로 바꿉니다.</span>
+          </div>
+          <div class="pledge-item">
+            <strong>영농자재 마을배송 · 마을 행정사</strong>
+            <span>자재 소포장 배달부터 어려운 서류 민원까지 도와드립니다.</span>
+          </div>
+          <div class="pledge-item">
+            <strong>신관권 하나로마트 · 민원 빠른 안내</strong>
+            <span>생활 편의를 넓히고 민원은 72시간 안에 바로 답합니다.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5쪽: 약속 02 (주황) -->
+      <section class="page sec-2" data-page="4">
+        <img class="inner-wm" src="cover-clean.jpg" alt="">
+        <div class="inner-veil"></div>
+        <div class="inner-scroll">
+          <span class="kicker orange">약속 02 · 판매농협</span>
+          <div class="page-head" style="border-bottom-color:#ea580c;">
+            <span class="big-num" style="color:#ea580c;">02</span>
+            <h2 class="page-title">공주의 맛, 더 멀리<br><span style="font-size:0.78em;color:var(--muted);">농협이 앞장서서 팔아드립니다</span></h2>
+          </div>
+          <div class="pledge-item orange">
+            <strong>밤·대파·수박·양파 제값 받기</strong>
+            <span>품목별 판매협의회와 공동출하로 판매 걱정을 덜어드립니다.</span>
+          </div>
+          <div class="pledge-item orange">
+            <strong>공주 밤 소포장 · 선물세트 · 온라인 판매</strong>
+            <span>적은 물량도 상품으로 만들어 전국 소비자에게 팝니다.</span>
+          </div>
+          <div class="pledge-item orange">
+            <strong>학교·병원 고정 납품 · 투명한 정산</strong>
+            <span>수수료와 정산 일정을 미리 알려드리고 결과를 공개합니다.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6쪽: 약속 03 (파랑) -->
+      <section class="page sec-3" data-page="5">
+        <img class="inner-wm" src="cover-clean.jpg" alt="">
+        <div class="inner-veil"></div>
+        <div class="inner-scroll">
+          <span class="kicker blue">약속 03 · 일손·농기계</span>
+          <div class="page-head" style="border-bottom-color:#0284c7;">
+            <span class="big-num" style="color:#0284c7;">03</span>
+            <h2 class="page-title">농사 하루, 한결 가볍게<br><span style="font-size:0.78em;color:var(--muted);">일손부터 수리까지 먼저 챙깁니다</span></h2>
+          </div>
+          <div class="pledge-item blue">
+            <strong>계절근로 · 농작업 대행 확대</strong>
+            <span>바쁜 철 일손 부족을 농협이 인력 중개로 해결합니다.</span>
+          </div>
+          <div class="pledge-item blue">
+            <strong>농기계 긴급출동 · 주말 수리반</strong>
+            <span>주말이나 농번기에 고장 나도 바로 달려가 고쳐드립니다.</span>
+          </div>
+          <div class="pledge-item blue">
+            <strong>여성농업인 검진 · 폐비닐 공동수거</strong>
+            <span>건강검진·왕진 연계부터 영농 폐기물 수거까지 챙깁니다.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7쪽: 약속 04 (보라) -->
+      <section class="page sec-4" data-page="6">
+        <img class="inner-wm" src="cover-clean.jpg" alt="">
+        <div class="inner-veil"></div>
+        <div class="inner-scroll">
+          <span class="kicker purple">약속 04 · 바른 운영</span>
+          <div class="page-head" style="border-bottom-color:#7e22ce;">
+            <span class="big-num" style="color:#7e22ce;">04</span>
+            <h2 class="page-title">사람을 잇는 바른 운영<br><span style="font-size:0.78em;color:var(--muted);">편 가르지 않고 기준으로 일합니다</span></h2>
+          </div>
+          <div class="pledge-item purple">
+            <strong>쉬운 말 소식지 · 투명한 보고</strong>
+            <span>어려운 말 빼고 농협 살림을 스마트폰으로 쉽게 알립니다.</span>
+          </div>
+          <div class="pledge-item purple">
+            <strong>예금·대출·공제 1조 원 기반 구축</strong>
+            <span>보이스피싱 예방과 어르신 금융 보호를 더 단단히 합니다.</span>
+          </div>
+          <div class="pledge-item purple">
+            <strong>장례 토탈지원 · 홀몸 어르신 돌봄</strong>
+            <span>경조사 지원부터 한마음 파크골프대회까지 함께합니다.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8쪽: 마무리 다짐 (인물 사진 크게) -->
+      <section class="page" data-page="7">
+        <div class="inner-scroll" style="text-align:center;">
+          <img class="final-photo" src="cover-clean.jpg" alt="정상혁 사진" style="background:#f8fafc;object-fit:contain;">
+          <span class="kicker">조합원과의 약속</span>
+          <h2 class="page-title" style="margin-bottom:10px;">시작한 일은<br>끝까지 책임지겠습니다</h2>
+          <p style="text-align:left;">본점과 지점, 하나로마트, 주유소, 농기계센터가 따로 움직이지 않고 조합원님의 일상을 받치는 <strong>가까운 공주농협</strong>으로 만들겠습니다.</p>
+          <div class="name-box" style="margin-top:12px;padding:12px;border-radius:12px;background:var(--green-soft);font-weight:800;font-size:calc(var(--fs-base)*1.15);color:var(--green);">
+            기호 1번 · 정상혁
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="nav-bar">
+    <button type="button" class="nav-btn prev" id="prevBtn" disabled>◀ 이전 장</button>
+    <button type="button" class="nav-btn next" id="nextBtn">다음 장 ▶</button>
+  </div>
+
+<script>
+(function() {
+  const pages = Array.from(document.querySelectorAll(".page"));
+  const total = pages.length;
+  let current = 0;
+
+  const indicator = document.getElementById("pageIndicator");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const dotsWrap = document.getElementById("dots");
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement("div");
+    dot.className = "dot" + (i === 0 ? " active" : "");
+    dotsWrap.appendChild(dot);
+  }
+  const dots = Array.from(dotsWrap.querySelectorAll(".dot"));
+
+  function updateView() {
+    pages.forEach((p, idx) => {
+      p.classList.remove("active", "flipped");
+      if (idx < current) p.classList.add("flipped");
+      else if (idx === current) {
+        p.classList.add("active");
+        const sc = p.querySelector(".inner-scroll");
+        if (sc) sc.scrollTop = 0;
+      }
+    });
+    dots.forEach((d, idx) => d.classList.toggle("active", idx === current));
+    indicator.textContent = `${current + 1} / ${total} 쪽`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    nextBtn.textContent = current === total - 1 ? "마지막 장입니다" : "다음 장 ▶";
+  }
+
+  prevBtn.addEventListener("click", () => { if (current > 0) { current--; updateView(); } });
+  nextBtn.addEventListener("click", () => { if (current < total - 1) { current++; updateView(); } });
+
+  let startX = 0, startY = 0;
+  const stage = document.getElementById("bookStage");
+  stage.addEventListener("touchstart", (e) => {
+    startX = e.changedTouches[0].clientX;
+    startY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0 && current < total - 1) { current++; updateView(); }
+      else if (dx > 0 && current > 0) { current--; updateView(); }
+    }
+  }, { passive: true });
+
+  const fsBtns = Array.from(document.querySelectorAll(".fs-btn"));
+  const savedFs = localStorage.getItem("nonghyup_fs") || "fs-md";
+  document.body.className = savedFs;
+  fsBtns.forEach((b) => {
+    b.classList.toggle("active", b.dataset.fs === savedFs);
+    b.addEventListener("click", () => {
+      const nextFs = b.dataset.fs;
+      document.body.className = nextFs;
+      localStorage.setItem("nonghyup_fs", nextFs);
+      fsBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.fs === nextFs));
+    });
+  });
+
+  updateView();
+})();
+</script>
+</body>
+</html>
