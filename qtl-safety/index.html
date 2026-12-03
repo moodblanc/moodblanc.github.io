@@ -452,6 +452,9 @@
   typeEl.value = load("qtl_type", "1");
   dateEl.value = load("qtl_date", "2016-06-15");
   gradeEl.value = load("qtl_grade", "B");
+  if (!typeEl.value) typeEl.value = "1";
+  if (!dateEl.value) dateEl.value = "2016-06-15";
+  if (!gradeEl.value) gradeEl.value = "B";
 
   function addYears(dateStr, years) {
     const [y, m, d] = dateStr.split("-").map(Number);
@@ -461,7 +464,8 @@
 
   function render() {
     const t = typeEl.value;
-    const d = dateEl.value || "2016-06-15";
+    const rawDate = dateEl.value;
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : "2016-06-15";
     const g = gradeEl.value;
 
     const [y, m, day] = d.split("-").map(Number);
