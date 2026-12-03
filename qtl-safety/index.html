@@ -618,7 +618,8 @@
   }
 
   typeEl.value = load("qtl_type", "1");
-  dateEl.value = load("qtl_date", "2016-06-15");
+  const savedDate = load("qtl_date", "2016-06-15");
+  dateEl.value = /^\d{4}-\d{2}-\d{2}$/.test(savedDate) ? savedDate : "2016-06-15";
   gradeEl.value = load("qtl_grade", "B");
   if (!typeEl.value) typeEl.value = "1";
   if (!dateEl.value) dateEl.value = "2016-06-15";
