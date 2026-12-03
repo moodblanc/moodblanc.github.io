@@ -716,6 +716,14 @@
   const dots = Array.from(dotsWrap.querySelectorAll(".dot"));
 
   // 한 화면에 꼭 맞추기: 넘치면 아주 살짝만 축소(스크롤 없음)
+  function contentHeight(sc) {
+    const last = sc.lastElementChild;
+    if (!last) return 0;
+    const padB = parseFloat(getComputedStyle(sc).paddingBottom) || 0;
+    const marB = parseFloat(getComputedStyle(last).marginBottom) || 0;
+    return last.offsetTop + last.offsetHeight + marB + padB;
+  }
+
   function fitPage(p) {
     const sc = p.querySelector(".inner-scroll");
     if (!sc) return;
@@ -724,7 +732,7 @@
     sc.style.transformOrigin = "";
     sc.classList.remove("is-centered");
     const avail = sc.clientHeight;
-    const need = sc.scrollHeight;
+    const need = contentHeight(sc) || sc.scrollHeight;
     if (need > avail + 1 && avail > 0) {
       const k = Math.max(0.74, avail / need);
       sc.style.transformOrigin = "top left";
