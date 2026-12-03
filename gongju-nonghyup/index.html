@@ -830,7 +830,7 @@
   });
 
   // 글씨 크기
-  const fsBtns = Array.from(document.querySelectorAll(".fs-btn, .fs-float button"));
+  const fsBtns = Array.from(document.querySelectorAll(".fs-float button"));
   const savedFs = localStorage.getItem("nonghyup_fs") || "fs-md";
   document.body.classList.remove("fs-sm", "fs-md", "fs-lg");
   document.body.classList.add(savedFs);
