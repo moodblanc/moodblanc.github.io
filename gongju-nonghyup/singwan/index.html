@@ -131,8 +131,8 @@
   }
   .photo {
     flex: 0 0 auto;
-    width: 128px;
-    height: 138px;
+    width: 142px;
+    height: 152px;
     border-radius: 16px;
     background: linear-gradient(180deg, #F7FAF8 0%, #EDF3EF 100%);
     border: 1px solid #E3EBE6;
@@ -232,15 +232,16 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-top: 9px;
+    gap: 10px;
+    margin-top: 10px;
   }
   .item {
-    flex: 0 0 auto;
+    flex: 1 1 0;
+    min-height: 0;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
-    padding: 11px 12px 11px 10px;
+    padding: 12px 13px 12px 11px;
     border-radius: 13px;
     background: #FBFDFC;
     border: 1px solid var(--line);
@@ -251,34 +252,33 @@
   .item.g { border-left-color: var(--gold); }
   .item .num {
     flex: 0 0 auto;
-    width: 25px;
-    height: 25px;
-    border-radius: 8px;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: "Do Hyeon", sans-serif;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1;
     color: #fff;
     background: var(--green);
-    margin-top: 1px;
   }
   .item.b .num { background: var(--blue); }
   .item.g .num { background: #E08A00; }
   .item .txt { min-width: 0; }
   .item h3 {
     margin: 0;
-    font-size: 17px;
+    font-size: 17.5px;
     font-weight: 800;
-    line-height: 1.33;
+    line-height: 1.34;
     letter-spacing: -0.02em;
     color: #0F172A;
   }
   .item p {
-    margin: 4px 0 0;
-    font-size: 13px;
-    line-height: 1.5;
+    margin: 5px 0 0;
+    font-size: 13.5px;
+    line-height: 1.52;
     letter-spacing: -0.01em;
     color: var(--body);
   }
